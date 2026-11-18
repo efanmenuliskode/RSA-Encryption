@@ -5,131 +5,146 @@ from typing import Any
 
 import streamlit as st
 
-NOTO_SANS_FONT_URL = (
-    "https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+GOOGLE_FONTS_URL = (
+    "https://fonts.googleapis.com/css2?"
+    "family=Noto+Sans:ital,wght@0,400..800;1,400..800&"
+    "family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
 )
 
 
 def apply_modern_blue_theme(dark_mode: bool = False) -> None:
-    """Menerapkan tema UI/UX modern bernuansa biru (Light/Dark) dan font Noto Sans."""
+    """Menerapkan tema UI/UX Neo-Brutalism (JEDI Dashboard) untuk Light Mode & Dark Mode."""
     if dark_mode:
         palette = {
-            "app_bg": "linear-gradient(180deg, #061021 0%, #0A192F 55%, #0D2140 100%)",
-            "header_bg": "rgba(6, 16, 33, 0.88)",
-            "sidebar_bg": "linear-gradient(180deg, #071428 0%, #0B1D39 100%)",
-            "surface": "#0F2444",
-            "surface_alt": "#0A1B36",
-            "input_bg": "#08162D",
-            "input_step_bg": "#132D54",
-            "code_bg": "#071326",
-            "inline_code_bg": "#132D54",
-            "inline_code_text": "#93C5FD",
-            "inline_code_border": "#1E40AF",
-            "text_primary": "#EAF2FF",
-            "text_secondary": "#93C5FD",
-            "text_muted": "#7AA8E8",
-            "border": "#1E3A63",
-            "input_border": "#254B82",
-            "hero_bg": "linear-gradient(135deg, #071A38 0%, #1E40AF 58%, #0369A1 100%)",
-            "hero_border": "rgba(56, 189, 248, 0.28)",
-            "hero_shadow": "0 14px 32px rgba(2, 132, 199, 0.22)",
-            "card_shadow": "0 8px 22px rgba(2, 10, 24, 0.45)",
-            "accent": "#3B82F6",
-            "btn_bg": "linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%)",
-            "nav_hover": "rgba(59, 130, 246, 0.16)",
-            "nav_text": "#C7DFFF",
-            "divider": "#1E3A63",
-            "topbar_bg": "rgba(15, 36, 68, 0.90)",
-            "alert_info_bg": "#0D274D",
-            "alert_info_border": "#3B82F6",
-            "alert_info_text": "#DBEAFE",
-            "alert_success_bg": "#092D36",
-            "alert_success_border": "#06B6D4",
-            "alert_success_text": "#CFFAFE",
-            "alert_warn_bg": "#2B2212",
-            "alert_warn_border": "#F59E0B",
-            "alert_warn_text": "#FEF3C7",
-            "alert_err_bg": "#331424",
-            "alert_err_border": "#EF4444",
-            "alert_err_text": "#FEE2E2",
-            "table_head_bg": "#112D57",
-            "table_head_text": "#DBEAFE",
-            "table_row_even": "#0C1E3A",
-            "table_row_odd": "#0F2444",
-            "table_row_hover": "#163461",
+            "app_bg": "#1D2228",
+            "header_bg": "rgba(29, 34, 40, 0.94)",
+            "sidebar_bg": "#3F5C4E",
+            "surface": "#2B313A",
+            "surface_alt": "#232830",
+            "yellow_card": "#E09F1F",
+            "yellow_inner": "#D69516",
+            "yellow_border": "#141414",
+            "yellow_text": "#141414",
+            "yellow_sub": "#261E0A",
+            "yellow_tag_bg": "#141414",
+            "yellow_tag_text": "#FFFFFF",
+            "lavender_card": "#C155C2",
+            "lavender_text": "#141414",
+            "mint_card": "#3F5C4E",
+            "mint_text": "#FFFFFF",
+            "input_bg": "#262C34",
+            "input_step_bg": "#323943",
+            "code_bg": "#1F242B",
+            "inline_code_bg": "#E09F1F",
+            "inline_code_text": "#141414",
+            "inline_code_border": "#141414",
+            "text_primary": "#FFFFFF",
+            "text_secondary": "#C9D1D9",
+            "text_muted": "#8B949E",
+            "border": "#111317",
+            "outline_box_border": "#FFFFFF",
+            "outline_box_bg": "transparent",
+            "shadow_color": "#0B0D10",
+            "btn_bg": "#121417",
+            "btn_text": "#FFFFFF",
+            "nav_active_bg": "#121417",
+            "nav_active_text": "#FFFFFF",
+            "nav_hover": "rgba(18, 20, 23, 0.28)",
+            "nav_text": "#F3F4F6",
+            "alert_info_bg": "#C155C2",
+            "alert_info_border": "#111317",
+            "alert_info_text": "#141414",
+            "alert_success_bg": "#3F5C4E",
+            "alert_success_border": "#111317",
+            "alert_success_text": "#FFFFFF",
+            "alert_warn_bg": "#E09F1F",
+            "alert_warn_border": "#111317",
+            "alert_warn_text": "#141414",
+            "alert_err_bg": "#B91C1C",
+            "alert_err_border": "#111317",
+            "alert_err_text": "#FFFFFF",
+            "table_head_bg": "#E09F1F",
+            "table_head_text": "#141414",
+            "table_row_even": "#252B33",
+            "table_row_odd": "#2B313A",
+            "table_row_hover": "#363E4A",
         }
     else:
         palette = {
-            "app_bg": "linear-gradient(180deg, #EEF5FF 0%, #F7FAFF 45%, #FFFFFF 100%)",
-            "header_bg": "rgba(238, 245, 255, 0.88)",
-            "sidebar_bg": "linear-gradient(180deg, #E6F0FE 0%, #F1F6FF 100%)",
+            "app_bg": "#FAF4E8",
+            "header_bg": "rgba(250, 244, 232, 0.94)",
+            "sidebar_bg": "#B2D8B8",
             "surface": "#FFFFFF",
-            "surface_alt": "#F8FBFF",
+            "surface_alt": "#F5EFE2",
+            "yellow_card": "#F6C844",
+            "yellow_inner": "#F8D362",
+            "yellow_border": "#141414",
+            "yellow_text": "#141414",
+            "yellow_sub": "#2E2A1F",
+            "yellow_tag_bg": "#FFFFFF",
+            "yellow_tag_text": "#141414",
+            "lavender_card": "#F3C4FB",
+            "lavender_text": "#141414",
+            "mint_card": "#B2D8B8",
+            "mint_text": "#141414",
             "input_bg": "#FFFFFF",
-            "input_step_bg": "#EFF6FF",
-            "code_bg": "#F8FBFF",
-            "inline_code_bg": "#E8F1FD",
-            "inline_code_text": "#1E3A8A",
-            "inline_code_border": "#BFDBFE",
-            "text_primary": "#0F294A",
-            "text_secondary": "#3B5B8C",
-            "text_muted": "#5374A6",
-            "border": "#C7DCFA",
-            "input_border": "#BFDBFE",
-            "hero_bg": "linear-gradient(135deg, #0B2545 0%, #1D4ED8 58%, #0284C7 100%)",
-            "hero_border": "rgba(255, 255, 255, 0.18)",
-            "hero_shadow": "0 12px 28px rgba(29, 78, 216, 0.18)",
-            "card_shadow": "0 6px 18px rgba(15, 41, 74, 0.06)",
-            "accent": "#2563EB",
-            "btn_bg": "linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)",
-            "nav_hover": "rgba(37, 99, 235, 0.10)",
-            "nav_text": "#0F294A",
-            "divider": "#D6E5FB",
-            "topbar_bg": "rgba(255, 255, 255, 0.88)",
-            "alert_info_bg": "#EFF6FF",
-            "alert_info_border": "#3B82F6",
-            "alert_info_text": "#1E3A8A",
-            "alert_success_bg": "#ECFDF5",
-            "alert_success_border": "#10B981",
-            "alert_success_text": "#065F46",
-            "alert_warn_bg": "#FFFBEB",
-            "alert_warn_border": "#F59E0B",
-            "alert_warn_text": "#92400E",
-            "alert_err_bg": "#FEF2F2",
-            "alert_err_border": "#EF4444",
-            "alert_err_text": "#991B1B",
-            "table_head_bg": "#DBEAFE",
-            "table_head_text": "#0F294A",
-            "table_row_even": "#F8FBFF",
+            "input_step_bg": "#F5EFE2",
+            "code_bg": "#F5EFE2",
+            "inline_code_bg": "#F6C844",
+            "inline_code_text": "#141414",
+            "inline_code_border": "#141414",
+            "text_primary": "#141414",
+            "text_secondary": "#38352E",
+            "text_muted": "#6E685C",
+            "border": "#141414",
+            "outline_box_border": "#141414",
+            "outline_box_bg": "#FFFFFF",
+            "shadow_color": "#141414",
+            "btn_bg": "#141414",
+            "btn_text": "#FFFFFF",
+            "nav_active_bg": "#141414",
+            "nav_active_text": "#FFFFFF",
+            "nav_hover": "rgba(20, 20, 20, 0.10)",
+            "nav_text": "#141414",
+            "alert_info_bg": "#F3C4FB",
+            "alert_info_border": "#141414",
+            "alert_info_text": "#141414",
+            "alert_success_bg": "#B2D8B8",
+            "alert_success_border": "#141414",
+            "alert_success_text": "#141414",
+            "alert_warn_bg": "#F6C844",
+            "alert_warn_border": "#141414",
+            "alert_warn_text": "#141414",
+            "alert_err_bg": "#FFB4B4",
+            "alert_err_border": "#141414",
+            "alert_err_text": "#141414",
+            "table_head_bg": "#F6C844",
+            "table_head_text": "#141414",
+            "table_row_even": "#FAF4E8",
             "table_row_odd": "#FFFFFF",
-            "table_row_hover": "#EFF6FF",
+            "table_row_hover": "#F3C4FB",
         }
 
     st.markdown(
         f"""
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="{NOTO_SANS_FONT_URL}" rel="stylesheet">
+        <link href="{GOOGLE_FONTS_URL}" rel="stylesheet">
         <style>
-            @import url('{NOTO_SANS_FONT_URL}');
+            @import url('{GOOGLE_FONTS_URL}');
 
             :root {{
-                --rsa-surface: {palette["surface"]};
-                --rsa-border: {palette["border"]};
-                --rsa-text-primary: {palette["text_primary"]};
-                --rsa-text-secondary: {palette["text_secondary"]};
-                --rsa-accent: {palette["accent"]};
-                --rsa-table-head-bg: {palette["table_head_bg"]};
-                --rsa-table-head-text: {palette["table_head_text"]};
-                --rsa-table-row-even: {palette["table_row_even"]};
-                --rsa-table-row-odd: {palette["table_row_odd"]};
-                --rsa-table-row-hover: {palette["table_row_hover"]};
+                --nb-surface: {palette["surface"]};
+                --nb-border: {palette["border"]};
+                --nb-shadow: {palette["shadow_color"]};
+                --nb-text: {palette["text_primary"]};
+                --nb-sub: {palette["text_secondary"]};
             }}
 
             /* Header bar bawaan Streamlit */
             [data-testid="stHeader"] {{
                 background: {palette["header_bg"]} !important;
-                backdrop-filter: blur(8px);
+                border-bottom: 2px solid {palette["border"]};
             }}
             [data-testid="stHeader"] button,
             [data-testid="stHeader"] svg {{
@@ -138,19 +153,25 @@ def apply_modern_blue_theme(dark_mode: bool = False) -> None:
 
             /* Latar utama aplikasi */
             .stApp {{
-                background: {palette["app_bg"]};
+                background: {palette["app_bg"]} !important;
                 color: {palette["text_primary"]};
                 font-family: 'Noto Sans', sans-serif;
             }}
 
-            /* Terapkan Noto Sans pada elemen teks & kontrol tanpa merusak icon font bawaan Streamlit */
-            .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6,
+            /* Tipografi: Heading memakai Space Mono (gaya JEDI), Body memakai Noto Sans */
+            .stApp h1, .stApp h2, .stApp h3, .stApp h4,
+            .nb-mono,
+            .stApp [data-testid="stMetricValue"] {{
+                font-family: 'Space Mono', monospace !important;
+                color: {palette["text_primary"]} !important;
+                letter-spacing: -0.02em;
+            }}
+
             .stApp p, .stApp label, .stApp li,
             .stApp input, .stApp textarea, .stApp select,
             .stApp button,
             .stApp [data-testid="stMarkdownContainer"],
             .stApp [data-testid="stMetricLabel"],
-            .stApp [data-testid="stMetricValue"],
             .stApp [data-testid="stCaptionContainer"],
             [data-testid="stSidebar"] [data-testid="stSidebarNavLink"] span,
             [data-testid="stSidebar"] .stMarkdown {{
@@ -161,9 +182,6 @@ def apply_modern_blue_theme(dark_mode: bool = False) -> None:
             .stApp [data-testid="stMarkdownContainer"] {{
                 color: {palette["text_primary"]};
             }}
-            .stApp h1, .stApp h2, .stApp h3, .stApp h4 {{
-                color: {palette["text_primary"]};
-            }}
             .stApp [data-testid="stCaptionContainer"] p {{
                 color: {palette["text_secondary"]} !important;
             }}
@@ -172,165 +190,299 @@ def apply_modern_blue_theme(dark_mode: bool = False) -> None:
                 color: {palette["text_secondary"]} !important;
             }}
 
-            /* Inline code (e.g. `(e, n)`, `d`, `n`) */
-            .stApp :not(pre) > code {{
-                font-family: ui-monospace, 'Cascadia Code', 'Fira Code', monospace !important;
-                background-color: {palette["inline_code_bg"]} !important;
-                color: {palette["inline_code_text"]} !important;
-                border: 1px solid {palette["inline_code_border"]} !important;
-                border-radius: 6px !important;
-                padding: 0.1rem 0.42rem !important;
-            }}
-
-            /* Blok kode st.code() */
-            .stApp pre,
-            .stApp [data-testid="stCode"] pre,
-            .stApp [data-testid="stCode"] code {{
-                font-family: ui-monospace, 'Cascadia Code', 'Fira Code', monospace !important;
-                background-color: transparent !important;
-                color: {palette["text_primary"]} !important;
-                border: none !important;
-            }}
-            [data-testid="stCode"] {{
-                border: 1px solid {palette["border"]} !important;
-                border-radius: 10px !important;
-                background-color: {palette["code_bg"]} !important;
-            }}
-            [data-testid="stCode"] button {{
-                color: {palette["text_secondary"]} !important;
-            }}
-
-            /* Bilah kontrol tema atas */
-            .rsa-topbar-pill {{
+            /* Switch tema simpel di kanan atas */
+            [data-testid="stToggle"] {{
+                background: {palette["surface"]};
+                border: 2px solid {palette["outline_box_border"]};
+                box-shadow: 3px 3px 0px {palette["shadow_color"]};
+                padding: 0.2rem 0.55rem;
+                border-radius: 0px !important;
                 display: inline-flex;
                 align-items: center;
-                gap: 0.45rem;
-                background: {palette["topbar_bg"]};
-                border: 1px solid {palette["border"]};
-                color: {palette["text_secondary"]};
-                padding: 0.35rem 0.85rem;
-                border-radius: 999px;
-                font-size: 0.82rem;
-                font-weight: 600;
+            }}
+            [data-testid="stToggle"] label p {{
+                font-size: 1.15rem !important;
+                line-height: 1 !important;
             }}
 
-            /* Hero Banner modern */
-            .rsa-hero {{
-                background: {palette["hero_bg"]};
-                color: #FFFFFF;
-                padding: 1.5rem 1.85rem;
-                border-radius: 16px;
-                margin-top: 0.35rem;
-                margin-bottom: 1.25rem;
-                box-shadow: {palette["hero_shadow"]};
-                border: 1px solid {palette["hero_border"]};
-            }}
-            .rsa-hero-badge {{
-                display: inline-block;
-                background: rgba(255, 255, 255, 0.16);
-                color: #E0F2FE;
-                padding: 0.22rem 0.75rem;
-                border-radius: 999px;
-                font-size: 0.75rem;
-                font-weight: 600;
-                letter-spacing: 0.06em;
-                text-transform: uppercase;
-                margin-bottom: 0.5rem;
-            }}
-            .rsa-hero h1 {{
-                color: #FFFFFF !important;
-                font-size: 1.9rem !important;
-                font-weight: 700 !important;
-                margin: 0 0 0.35rem 0 !important;
-                line-height: 1.2 !important;
-            }}
-            .rsa-hero p {{
-                color: #DBEAFE !important;
-                font-size: 0.96rem !important;
-                font-weight: 400 !important;
-                margin: 0 !important;
-            }}
-
-            /* Sidebar biru modern */
+            /* Sidebar Sage Green (gaya JEDI Light & Dark) */
             [data-testid="stSidebar"] {{
-                background: {palette["sidebar_bg"]};
-                border-right: 1px solid {palette["border"]};
+                background: {palette["sidebar_bg"]} !important;
+                border-right: 2px solid {palette["border"]} !important;
             }}
             [data-testid="stSidebar"] p,
             [data-testid="stSidebar"] li,
             [data-testid="stSidebar"] h1,
             [data-testid="stSidebar"] h2,
             [data-testid="stSidebar"] h3 {{
-                color: {palette["text_primary"]} !important;
-            }}
-            [data-testid="stSidebarNavLink"] {{
-                border-radius: 10px;
-                margin: 0.18rem 0.35rem;
-                transition: background-color 0.15s ease;
-            }}
-            [data-testid="stSidebarNavLink"] span {{
                 color: {palette["nav_text"]} !important;
             }}
-            [data-testid="stSidebarNavLink"]:hover {{
-                background-color: {palette["nav_hover"]};
+            [data-testid="stSidebarNavLink"] {{
+                border-radius: 0px !important;
+                margin: 0.25rem 0.5rem;
+                padding: 0.5rem 0.75rem !important;
+                border: 2px solid transparent;
+                transition: all 0.12s ease;
             }}
-            [data-testid="stSidebarNavLink"][aria-current="page"] {{
-                background: {palette["btn_bg"]};
-                box-shadow: 0 4px 12px rgba(37, 99, 235, 0.30);
-            }}
-            [data-testid="stSidebarNavLink"][aria-current="page"] span {{
-                color: #FFFFFF !important;
+            [data-testid="stSidebarNavLink"],
+            [data-testid="stSidebarNavLink"] span,
+            [data-testid="stSidebarNavLink"] p,
+            [data-testid="stSidebarNavLink"] div {{
+                color: {palette["nav_text"]} !important;
                 font-weight: 600 !important;
             }}
+            [data-testid="stSidebarNavLink"]:hover {{
+                background-color: {palette["nav_hover"]} !important;
+                border: 2px solid {palette["border"]};
+            }}
+            [data-testid="stSidebarNavLink"][aria-current="page"] {{
+                background: {palette["nav_active_bg"]} !important;
+                border: 2px solid {palette["border"]} !important;
+                box-shadow: 3px 3px 0px {palette["shadow_color"]};
+            }}
+            [data-testid="stSidebarNavLink"][aria-current="page"],
+            [data-testid="stSidebarNavLink"][aria-current="page"] span,
+            [data-testid="stSidebarNavLink"][aria-current="page"] p,
+            [data-testid="stSidebarNavLink"][aria-current="page"] div {{
+                color: {palette["nav_active_text"]} !important;
+                font-weight: 700 !important;
+            }}
 
-            /* Heading bagian */
-            .rsa-section-title {{
-                color: {palette["text_primary"]};
-                font-size: 1.25rem;
+            /* Brand logo JEDI-style di sidebar */
+            .nb-brand {{
+                display: flex;
+                align-items: center;
+                gap: 0.65rem;
+                margin: 0 0 1rem 0;
+                padding-bottom: 0.85rem;
+                border-bottom: 2px solid {palette["border"]};
+            }}
+            .nb-brand-icon {{
+                background: {palette["outline_box_bg"]};
+                color: {palette["nav_text"]};
+                border: 2px solid {palette["outline_box_border"]};
+                box-shadow: 3px 3px 0px {palette["shadow_color"]};
+                padding: 0.25rem 0.5rem;
+                font-family: 'Space Mono', monospace;
                 font-weight: 700;
-                margin: 0.4rem 0 0.75rem 0;
-                padding-left: 0.75rem;
-                border-left: 4px solid {palette["accent"]};
+                font-size: 0.95rem;
+            }}
+            .nb-brand-text {{
+                font-family: 'Space Mono', monospace;
+                font-weight: 700;
+                font-size: 1.35rem;
+                letter-spacing: 0.04em;
+                color: {palette["nav_text"]};
+            }}
+
+            /* Header Halaman (gaya "Trainer info") */
+            .nb-page-header {{
+                display: flex;
+                align-items: center;
+                gap: 0.9rem;
+                margin-bottom: 1.1rem;
+            }}
+            .nb-back-box {{
+                background: {palette["outline_box_bg"]};
+                color: {palette["text_primary"]};
+                border: 2px solid {palette["outline_box_border"]};
+                box-shadow: 3px 3px 0px {palette["shadow_color"]};
+                width: 42px;
+                height: 42px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-family: 'Space Mono', monospace;
+                font-weight: 700;
+                font-size: 0.95rem;
+                flex-shrink: 0;
+            }}
+            .nb-page-title {{
+                font-family: 'Space Mono', monospace;
+                font-size: 2.15rem;
+                font-weight: 700;
+                color: {palette["text_primary"]};
+                margin: 0;
+                line-height: 1.15;
+            }}
+            .nb-page-sub {{
+                font-size: 0.95rem;
+                color: {palette["text_secondary"]};
+                margin: 0.15rem 0 0 0;
+            }}
+
+            /* Kartu Utama Kuning Mustard / Amber (gaya kartu "Hillary Bale") */
+            .nb-yellow-card {{
+                background: {palette["yellow_card"]};
+                color: {palette["yellow_text"]};
+                border: 2px solid {palette["yellow_border"]};
+                box-shadow: 6px 6px 0px {palette["shadow_color"]};
+                padding: 1.35rem 1.5rem;
+                margin: 0.5rem 0 1.25rem 0;
+            }}
+            .nb-yellow-header {{
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                margin-bottom: 0.9rem;
+            }}
+            .nb-yellow-title {{
+                font-family: 'Space Mono', monospace !important;
+                font-size: 1.45rem !important;
+                font-weight: 700 !important;
+                color: {palette["yellow_text"]} !important;
+                margin: 0 !important;
+            }}
+            .nb-yellow-sub {{
+                font-size: 0.9rem !important;
+                color: {palette["yellow_sub"]} !important;
+                margin: 0.15rem 0 0 0 !important;
+                font-weight: 600 !important;
+            }}
+            .nb-tag-row {{
+                display: flex;
+                gap: 0.45rem;
+            }}
+            .nb-tag-box {{
+                background: {palette["yellow_tag_bg"]};
+                color: {palette["yellow_tag_text"]};
+                border: 2px solid {palette["yellow_border"]};
+                padding: 0.22rem 0.6rem;
+                font-family: 'Space Mono', monospace;
+                font-size: 0.78rem;
+                font-weight: 700;
+            }}
+            .nb-stats-grid {{
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 0.75rem;
+            }}
+            @media (max-width: 768px) {{
+                .nb-stats-grid {{
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }}
+            }}
+            .nb-stat-box {{
+                background: {palette["yellow_inner"]};
+                border: 2px solid {palette["yellow_border"]};
+                padding: 0.7rem 0.85rem;
+            }}
+            .nb-stat-val {{
+                font-family: 'Space Mono', monospace;
+                font-size: 1.35rem;
+                font-weight: 700;
+                color: {palette["yellow_text"]};
+                word-break: break-all;
+            }}
+            .nb-stat-lbl {{
+                font-size: 0.8rem;
+                color: {palette["yellow_sub"]};
+                margin-top: 0.15rem;
+                font-weight: 700;
+            }}
+
+            /* Kartu Lavender / Orchid Purple (gaya kartu rating 4.4 / 5.0) */
+            .nb-lavender-badge {{
+                display: inline-block;
+                background: {palette["lavender_card"]};
+                color: {palette["lavender_text"]};
+                border: 2px solid {palette["border"]};
+                box-shadow: 3px 3px 0px {palette["shadow_color"]};
+                padding: 0.25rem 0.7rem;
+                font-family: 'Space Mono', monospace;
+                font-weight: 700;
+                font-size: 0.85rem;
+                margin-bottom: 0.5rem;
+            }}
+            .nb-mint-badge {{
+                display: inline-block;
+                background: {palette["mint_card"]};
+                color: {palette["mint_text"]};
+                border: 2px solid {palette["border"]};
+                box-shadow: 3px 3px 0px {palette["shadow_color"]};
+                padding: 0.25rem 0.7rem;
+                font-family: 'Space Mono', monospace;
+                font-weight: 700;
+                font-size: 0.85rem;
+                margin-bottom: 0.5rem;
+            }}
+
+            /* Heading bagian (gaya "Work experience" / "Students reviews") */
+            .rsa-section-title {{
+                font-family: 'Space Mono', monospace;
+                color: {palette["text_primary"]};
+                font-size: 1.35rem;
+                font-weight: 700;
+                margin: 0.65rem 0 0.85rem 0;
+                padding: 0.3rem 0.75rem;
+                background: {palette["surface"]};
+                border: 2px solid {palette["border"]};
+                box-shadow: 4px 4px 0px {palette["shadow_color"]};
+                display: inline-block;
             }}
 
             /* Divider */
             .stApp hr {{
-                border-color: {palette["divider"]} !important;
+                border-top: 2px solid {palette["border"]} !important;
+                opacity: 1 !important;
+            }}
+
+            /* Kartu Container berbingkai (st.container(border=True)) */
+            [data-testid="stVerticalBlockBorderWrapper"] {{
+                background: {palette["surface"]} !important;
+                border: 2px solid {palette["border"]} !important;
+                border-radius: 0px !important;
+                box-shadow: 5px 5px 0px {palette["shadow_color"]} !important;
             }}
 
             /* Kartu Metric */
             [data-testid="stMetric"] {{
                 background: {palette["surface"]};
-                border: 1px solid {palette["border"]};
-                border-top: 4px solid {palette["accent"]};
-                border-radius: 14px;
-                padding: 0.9rem 1.1rem;
-                box-shadow: {palette["card_shadow"]};
-            }}
-            [data-testid="stMetricLabel"] p {{
-                color: {palette["text_secondary"]} !important;
-                font-size: 0.88rem !important;
-                font-weight: 500 !important;
-            }}
-            [data-testid="stMetricValue"] {{
-                color: {palette["text_primary"]} !important;
-                font-weight: 700 !important;
+                border: 2px solid {palette["border"]};
+                border-radius: 0px !important;
+                padding: 0.85rem 1rem;
+                box-shadow: 4px 4px 0px {palette["shadow_color"]};
             }}
 
-            /* Kartu Container berbingkai (Public/Private Key) */
-            [data-testid="stVerticalBlockBorderWrapper"] {{
-                background: {palette["surface"]};
-                border-color: {palette["border"]} !important;
-                border-radius: 14px !important;
-                box-shadow: {palette["card_shadow"]};
+            /* Inline code */
+            .stApp :not(pre) > code {{
+                font-family: 'Space Mono', monospace !important;
+                background-color: {palette["inline_code_bg"]} !important;
+                color: {palette["inline_code_text"]} !important;
+                border: 1.5px solid {palette["inline_code_border"]} !important;
+                border-radius: 0px !important;
+                padding: 0.08rem 0.4rem !important;
+                font-weight: 700;
+            }}
+
+            /* Blok kode st.code() */
+            .stApp pre,
+            .stApp [data-testid="stCode"] pre,
+            .stApp [data-testid="stCode"] code {{
+                font-family: 'Space Mono', monospace !important;
+                background-color: transparent !important;
+                color: {palette["text_primary"]} !important;
+                border: none !important;
+            }}
+            [data-testid="stCode"] {{
+                border: 2px solid {palette["border"]} !important;
+                border-radius: 0px !important;
+                background-color: {palette["code_bg"]} !important;
+                box-shadow: 3px 3px 0px {palette["shadow_color"]};
+            }}
+            [data-testid="stCode"] button {{
+                color: {palette["text_primary"]} !important;
             }}
 
             /* Input teks & angka */
             .stNumberInput input, .stTextArea textarea {{
                 background-color: {palette["input_bg"]} !important;
-                border: 1.5px solid {palette["input_border"]} !important;
-                border-radius: 10px !important;
+                border: 2px solid {palette["border"]} !important;
+                border-radius: 0px !important;
                 color: {palette["text_primary"]} !important;
+                font-weight: 600 !important;
             }}
             .stNumberInput input::placeholder, .stTextArea textarea::placeholder {{
                 color: {palette["text_muted"]} !important;
@@ -338,41 +490,55 @@ def apply_modern_blue_theme(dark_mode: bool = False) -> None:
             }}
             [data-testid="stNumberInputContainer"] {{
                 background-color: {palette["input_bg"]} !important;
-                border-radius: 10px !important;
+                border: 2px solid {palette["border"]} !important;
+                border-radius: 0px !important;
+                box-shadow: 3px 3px 0px {palette["shadow_color"]};
+            }}
+            .stTextArea > div {{
+                border-radius: 0px !important;
+                box-shadow: 3px 3px 0px {palette["shadow_color"]};
             }}
             [data-testid="stNumberInputStepDown"],
             [data-testid="stNumberInputStepUp"] {{
                 background-color: {palette["input_step_bg"]} !important;
                 color: {palette["text_primary"]} !important;
-                border-color: {palette["input_border"]} !important;
-            }}
-            .stNumberInput input:focus, .stTextArea textarea:focus {{
-                border-color: {palette["accent"]} !important;
-                box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22) !important;
+                border-left: 2px solid {palette["border"]} !important;
+                border-radius: 0px !important;
             }}
 
-            /* Tombol utama */
+            /* Tombol utama Neo-Brutalist (gaya "Request session" hitam tegas) */
             .stButton > button[kind="primary"] {{
                 background: {palette["btn_bg"]} !important;
-                color: #FFFFFF !important;
-                border: none !important;
-                border-radius: 10px !important;
-                padding: 0.55rem 1.4rem !important;
-                font-size: 0.98rem !important;
-                font-weight: 600 !important;
-                box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28) !important;
-                transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+                color: {palette["btn_text"]} !important;
+                border: 2px solid {palette["border"]} !important;
+                border-radius: 0px !important;
+                padding: 0.58rem 1.45rem !important;
+                font-family: 'Space Mono', monospace !important;
+                font-size: 0.96rem !important;
+                font-weight: 700 !important;
+                box-shadow: 4px 4px 0px {palette["shadow_color"]} !important;
+                transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+            }}
+            .stButton > button[kind="primary"] p {{
+                color: {palette["btn_text"]} !important;
+                font-family: 'Space Mono', monospace !important;
+                font-weight: 700 !important;
             }}
             .stButton > button[kind="primary"]:hover {{
-                transform: translateY(-1px);
-                box-shadow: 0 8px 22px rgba(37, 99, 235, 0.40) !important;
+                transform: translate(-1px, -1px);
+                box-shadow: 5px 5px 0px {palette["shadow_color"]} !important;
+            }}
+            .stButton > button[kind="primary"]:active {{
+                transform: translate(2px, 2px);
+                box-shadow: 2px 2px 0px {palette["shadow_color"]} !important;
             }}
 
             /* Expander */
             [data-testid="stExpander"] {{
                 background: {palette["surface"]} !important;
-                border: 1px solid {palette["border"]} !important;
-                border-radius: 12px !important;
+                border: 2px solid {palette["border"]} !important;
+                border-radius: 0px !important;
+                box-shadow: 4px 4px 0px {palette["shadow_color"]};
                 overflow: hidden;
             }}
             [data-testid="stExpander"] details,
@@ -384,24 +550,26 @@ def apply_modern_blue_theme(dark_mode: bool = False) -> None:
             [data-testid="stExpander"] summary p,
             [data-testid="stExpander"] summary svg {{
                 color: {palette["text_primary"]} !important;
-                font-weight: 600 !important;
+                font-weight: 700 !important;
             }}
 
-            /* Alert boxes (st.success, st.info, st.warning, st.error) */
+            /* Alert boxes Neo-Brutalist */
             [data-testid="stAlert"] {{
-                border-radius: 12px !important;
+                border-radius: 0px !important;
             }}
             [data-testid="stAlert"] > div,
             [data-testid="stAlertContainer"] {{
                 background-color: {palette["alert_info_bg"]} !important;
-                border: 1px solid {palette["alert_info_border"]} !important;
-                border-radius: 12px !important;
+                border: 2px solid {palette["alert_info_border"]} !important;
+                border-radius: 0px !important;
+                box-shadow: 4px 4px 0px {palette["shadow_color"]};
                 color: {palette["alert_info_text"]} !important;
             }}
             [data-testid="stAlert"] p,
             [data-testid="stAlert"] span,
             [data-testid="stAlert"] svg {{
                 color: {palette["alert_info_text"]} !important;
+                font-weight: 600;
             }}
 
             [data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) > div,
@@ -434,49 +602,52 @@ def apply_modern_blue_theme(dark_mode: bool = False) -> None:
                 color: {palette["alert_err_text"]} !important;
             }}
 
-            /* Tabel Rincian Kustom (mengikuti Light/Dark Blue Theme) */
+            /* Tabel Rincian Neo-Brutalist */
             .rsa-table-wrap {{
                 max-height: 360px;
                 overflow: auto;
-                border: 1px solid var(--rsa-border);
-                border-radius: 12px;
-                background: var(--rsa-surface);
-                box-shadow: {palette["card_shadow"]};
+                border: 2px solid {palette["border"]};
+                border-radius: 0px;
+                background: {palette["surface"]};
+                box-shadow: 5px 5px 0px {palette["shadow_color"]};
             }}
             .rsa-table {{
                 width: 100%;
                 border-collapse: collapse;
                 font-family: 'Noto Sans', sans-serif;
                 font-size: 0.9rem;
-                color: var(--rsa-text-primary);
+                color: {palette["text_primary"]};
             }}
             .rsa-table thead th {{
                 position: sticky;
                 top: 0;
                 z-index: 1;
-                background: var(--rsa-table-head-bg);
-                color: var(--rsa-table-head-text);
+                background: {palette["table_head_bg"]};
+                color: {palette["table_head_text"]};
+                font-family: 'Space Mono', monospace;
                 text-align: left;
                 padding: 0.7rem 0.9rem;
                 font-weight: 700;
-                border-bottom: 1px solid var(--rsa-border);
+                border-bottom: 2px solid {palette["border"]};
             }}
             .rsa-table tbody tr:nth-child(even) {{
-                background: var(--rsa-table-row-even);
+                background: {palette["table_row_even"]};
             }}
             .rsa-table tbody tr:nth-child(odd) {{
-                background: var(--rsa-table-row-odd);
+                background: {palette["table_row_odd"]};
             }}
             .rsa-table tbody tr:hover {{
-                background: var(--rsa-table-row-hover);
+                background: {palette["table_row_hover"]};
             }}
             .rsa-table tbody td {{
                 padding: 0.58rem 0.9rem;
-                border-bottom: 1px solid var(--rsa-border);
-                color: var(--rsa-text-primary);
+                border-bottom: 1.5px solid {palette["border"]};
+                color: {palette["text_primary"]};
+                font-weight: 500;
             }}
             .rsa-table tbody td.num {{
-                font-family: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+                font-family: 'Space Mono', monospace;
+                font-weight: 700;
             }}
         </style>
         """,
@@ -484,14 +655,70 @@ def apply_modern_blue_theme(dark_mode: bool = False) -> None:
     )
 
 
+def render_sidebar_brand() -> None:
+    """Menampilkan logo kotak bergaya '[</>] JEDI' di bagian atas sidebar."""
+    st.markdown(
+        """
+        <div class="nb-brand">
+            <span class="nb-brand-icon">&lt;/&gt;</span>
+            <span class="nb-brand-text">RSA LAB</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def render_hero(badge: str, title: str, subtitle: str) -> None:
-    """Menampilkan banner header biru modern di bagian atas halaman."""
+    """Menampilkan header halaman bergaya Neo-Brutalist ('Trainer info')."""
     st.markdown(
         f"""
-        <div class="rsa-hero">
-            <div class="rsa-hero-badge">{badge}</div>
-            <h1>{title}</h1>
-            <p>{subtitle}</p>
+        <div class="nb-page-header">
+            <div class="nb-back-box" title="{html.escape(badge)}">RSA</div>
+            <div>
+                <h1 class="nb-page-title">{title}</h1>
+                <p class="nb-page-sub">{subtitle}</p>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_keygen_showcase(
+    p: int, q: int, n: int, phi_n: int, e: int, d: int
+) -> None:
+    """Menampilkan kartu kuning utama (gaya 'Hillary Bale') berisi 4 kotak metrik RSA."""
+    st.markdown(
+        f"""
+        <div class="nb-yellow-card">
+            <div class="nb-yellow-header">
+                <div>
+                    <h3 class="nb-yellow-title">Parameter Kunci RSA Aktif</h3>
+                    <p class="nb-yellow-sub">p = {p:,} &nbsp;•&nbsp; q = {q:,} &nbsp;•&nbsp; gcd(e, φ(n)) = 1</p>
+                </div>
+                <div class="nb-tag-row">
+                    <span class="nb-tag-box">PUB ({e}, {n})</span>
+                    <span class="nb-tag-box">PRIV ({d}, {n})</span>
+                </div>
+            </div>
+            <div class="nb-stats-grid">
+                <div class="nb-stat-box">
+                    <div class="nb-stat-val">{n:,}</div>
+                    <div class="nb-stat-lbl">Modulus (n = p × q)</div>
+                </div>
+                <div class="nb-stat-box">
+                    <div class="nb-stat-val">{phi_n:,}</div>
+                    <div class="nb-stat-lbl">Totient φ(n) = (p−1)(q−1)</div>
+                </div>
+                <div class="nb-stat-box">
+                    <div class="nb-stat-val">{e:,}</div>
+                    <div class="nb-stat-lbl">Eksponen Publik (e)</div>
+                </div>
+                <div class="nb-stat-box">
+                    <div class="nb-stat-val">{d:,}</div>
+                    <div class="nb-stat-lbl">Eksponen Privat (d)</div>
+                </div>
+            </div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -499,12 +726,12 @@ def render_hero(badge: str, title: str, subtitle: str) -> None:
 
 
 def render_section_title(title: str) -> None:
-    """Menampilkan judul sub-bagian dengan aksen garis biru di kiri."""
+    """Menampilkan judul bagian dalam kotak Neo-Brutalist berbayangan tegas."""
     st.markdown(f'<div class="rsa-section-title">{title}</div>', unsafe_allow_html=True)
 
 
 def render_styled_table(rows: list[dict[str, Any]]) -> None:
-    """Merender tabel rincian proses RSA yang selaras dengan Light/Dark Blue Theme."""
+    """Merender tabel rincian proses RSA bergaya Neo-Brutalist."""
     if not rows:
         return
 
