@@ -13,7 +13,9 @@ from utils.state import init_persisted_state, sync_widget_to_state
 from utils.theme import (
     apply_modern_blue_theme,
     render_hero,
+    render_keygen_showcase,
     render_section_title,
+    render_sidebar_brand,
     render_styled_table,
 )
 
@@ -25,24 +27,21 @@ st.set_page_config(
 
 init_persisted_state({"ui_dark_mode": False})
 
-top_left, top_right = st.columns([6, 1.5], vertical_alignment="center")
+with st.sidebar:
+    render_sidebar_brand()
+
+_, top_right = st.columns([10, 1.2], vertical_alignment="center")
 with top_right:
+    theme_icon = "🌙" if st.session_state["ui_dark_mode"] else "☀️"
     dark_mode = st.toggle(
-        "🌙 Dark Mode",
+        theme_icon,
         value=st.session_state["ui_dark_mode"],
         key="_widget_ui_dark_mode",
         on_change=sync_widget_to_state,
         args=("_widget_ui_dark_mode", "ui_dark_mode", bool),
-        help="Ganti tampilan antara tema biru terang (Light) dan biru gelap (Dark).",
+        help="Ganti tema Terang (☀️) / Gelap (🌙).",
     )
     st.session_state["ui_dark_mode"] = bool(dark_mode)
-
-with top_left:
-    mode_label = "🌙 Dark Blue Theme" if st.session_state["ui_dark_mode"] else "☀️ Light Blue Theme"
-    st.markdown(
-        f'<span class="rsa-topbar-pill">{mode_label} • RSA Dashboard</span>',
-        unsafe_allow_html=True,
-    )
 
 apply_modern_blue_theme(dark_mode=st.session_state["ui_dark_mode"])
 
@@ -61,7 +60,7 @@ def render_enkripsi_page() -> None:
 
     render_hero(
         badge="Matematika Diskrit • Kriptografi Asimetris",
-        title="🔐 Enkripsi & Pembangkitan Kunci RSA",
+        title="Enkripsi & Keygen RSA",
         subtitle=(
             "Atur bilangan prima p, q, dan eksponen publik e untuk menghasilkan pasangan kunci RSA "
             "serta mengenkripsi pesan secara interaktif."
@@ -80,50 +79,51 @@ def render_enkripsi_page() -> None:
         )
 
     # --- Bagian 1: Input Parameter Utama ---
-    render_section_title("1. Input Parameter Kunci RSA")
-    col_p, col_q, col_e = st.columns(3)
+    render_section_title("1. Input Parameter Kunci")
+    with st.container(border=True):
+        col_p, col_q, col_e = st.columns(3)
 
-    with col_p:
-        p = st.number_input(
-            "Bilangan Prima (p)",
-            min_value=2,
-            value=st.session_state["rsa_p"],
-            step=1,
-            format="%d",
-            key="_widget_rsa_p",
-            on_change=sync_widget_to_state,
-            args=("_widget_rsa_p", "rsa_p", int),
-            help="Masukkan bilangan prima pertama (contoh: 61).",
-        )
-        st.session_state["rsa_p"] = int(p)
+        with col_p:
+            p = st.number_input(
+                "Bilangan Prima (p)",
+                min_value=2,
+                value=st.session_state["rsa_p"],
+                step=1,
+                format="%d",
+                key="_widget_rsa_p",
+                on_change=sync_widget_to_state,
+                args=("_widget_rsa_p", "rsa_p", int),
+                help="Masukkan bilangan prima pertama (contoh: 61).",
+            )
+            st.session_state["rsa_p"] = int(p)
 
-    with col_q:
-        q = st.number_input(
-            "Bilangan Prima (q)",
-            min_value=2,
-            value=st.session_state["rsa_q"],
-            step=1,
-            format="%d",
-            key="_widget_rsa_q",
-            on_change=sync_widget_to_state,
-            args=("_widget_rsa_q", "rsa_q", int),
-            help="Masukkan bilangan prima kedua yang berbeda dari p (contoh: 53).",
-        )
-        st.session_state["rsa_q"] = int(q)
+        with col_q:
+            q = st.number_input(
+                "Bilangan Prima (q)",
+                min_value=2,
+                value=st.session_state["rsa_q"],
+                step=1,
+                format="%d",
+                key="_widget_rsa_q",
+                on_change=sync_widget_to_state,
+                args=("_widget_rsa_q", "rsa_q", int),
+                help="Masukkan bilangan prima kedua yang berbeda dari p (contoh: 53).",
+            )
+            st.session_state["rsa_q"] = int(q)
 
-    with col_e:
-        e = st.number_input(
-            "Eksponen Publik (e)",
-            min_value=2,
-            value=st.session_state["rsa_e"],
-            step=1,
-            format="%d",
-            key="_widget_rsa_e",
-            on_change=sync_widget_to_state,
-            args=("_widget_rsa_e", "rsa_e", int),
-            help="Harus memenuhi 1 < e < φ(n) dan gcd(e, φ(n)) = 1 (contoh: 17).",
-        )
-        st.session_state["rsa_e"] = int(e)
+        with col_e:
+            e = st.number_input(
+                "Eksponen Publik (e)",
+                min_value=2,
+                value=st.session_state["rsa_e"],
+                step=1,
+                format="%d",
+                key="_widget_rsa_e",
+                on_change=sync_widget_to_state,
+                args=("_widget_rsa_e", "rsa_e", int),
+                help="Harus memenuhi 1 < e < φ(n) dan gcd(e, φ(n)) = 1 (contoh: 17).",
+            )
+            st.session_state["rsa_e"] = int(e)
 
     p_int, q_int, e_int = int(p), int(q), int(e)
     params_valid, validation_errors = validate_rsa_parameters(p_int, q_int, e_int)
@@ -145,10 +145,8 @@ def render_enkripsi_page() -> None:
     else:
         keys = generate_keys(p_int, q_int, e_int)
 
-    st.divider()
-
     # --- Bagian 2: Pembuatan & Tampilan Kunci ---
-    render_section_title("2. Hasil Pembangkitan Kunci (Key Generation)")
+    render_section_title("2. Key Generation")
 
     if keys is None:
         st.warning("Perbaiki parameter $p$, $q$, dan $e$ di atas agar kunci RSA dapat dihitung.")
@@ -163,15 +161,12 @@ def render_enkripsi_page() -> None:
                 "karakter ASCII standar (0–127). Pertimbangkan memilih bilangan prima $p$ dan $q$ yang lebih besar."
             )
 
-        m_col1, m_col2, m_col3 = st.columns(3)
-        m_col1.metric(label="Modulus (n = p × q)", value=f"{n:,}")
-        m_col2.metric(label="Totient Euler φ(n) = (p−1)(q−1)", value=f"{phi_n:,}")
-        m_col3.metric(label="Eksponen Privat (d ≡ e⁻¹ mod φ(n))", value=f"{d:,}")
+        render_keygen_showcase(p_int, q_int, n, phi_n, e_int, d)
 
         pub_col, priv_col = st.columns(2)
         with pub_col:
             with st.container(border=True):
-                st.markdown("#### 🌐 Public Key `(e, n)`")
+                st.markdown('<span class="nb-lavender-badge">★ PUBLIC KEY (e, n)</span>', unsafe_allow_html=True)
                 st.caption("Digunakan untuk proses **enkripsi**.")
                 st.code(f"({e_int}, {n})", language=None)
                 sub_e, sub_n1 = st.columns(2)
@@ -184,7 +179,7 @@ def render_enkripsi_page() -> None:
 
         with priv_col:
             with st.container(border=True):
-                st.markdown("#### 🔑 Private Key `(d, n)`")
+                st.markdown('<span class="nb-mint-badge">🔑 PRIVATE KEY (d, n)</span>', unsafe_allow_html=True)
                 st.caption("Salin nilai `d` dan `n` ini ke halaman **Dekripsi**.")
                 st.code(f"({d}, {n})", language=None)
                 sub_d, sub_n2 = st.columns(2)
@@ -195,23 +190,22 @@ def render_enkripsi_page() -> None:
                     st.caption("Nilai `n` (klik ikon salin)")
                     st.code(str(n), language=None)
 
-    st.divider()
-
     # --- Bagian 3: Proses & Hasil Enkripsi ---
     render_section_title("3. Enkripsi Pesan")
 
-    plaintext = st.text_area(
-        "Pesan Asli (Plaintext)",
-        value=st.session_state["rsa_plaintext"],
-        placeholder="Masukkan teks yang ingin dienkripsi, contoh: Halo Matdis!",
-        height=120,
-        key="_widget_rsa_plaintext",
-        on_change=sync_widget_to_state,
-        args=("_widget_rsa_plaintext", "rsa_plaintext"),
-    )
-    st.session_state["rsa_plaintext"] = plaintext
+    with st.container(border=True):
+        plaintext = st.text_area(
+            "Pesan Asli (Plaintext)",
+            value=st.session_state["rsa_plaintext"],
+            placeholder="Masukkan teks yang ingin dienkripsi, contoh: Halo Matdis!",
+            height=120,
+            key="_widget_rsa_plaintext",
+            on_change=sync_widget_to_state,
+            args=("_widget_rsa_plaintext", "rsa_plaintext"),
+        )
+        st.session_state["rsa_plaintext"] = plaintext
 
-    encrypt_clicked = st.button("🔒 Enkripsi Pesan", type="primary")
+        encrypt_clicked = st.button("🔒 Enkripsi Pesan", type="primary")
 
     if encrypt_clicked:
         if keys is None:
@@ -241,20 +235,21 @@ def render_enkripsi_page() -> None:
 
         st.success(f"Enkripsi berhasil untuk {len(blocks)} karakter!")
 
-        st.markdown("#### 📦 Hasil Akhir Ciphertext")
-        st.caption(
-            "Format deretan angka dipisahkan spasi (gunakan tombol salin di kanan atas blok kode "
-            "lalu tempel ke halaman **Dekripsi**):"
-        )
-        st.code(formats["space"], language=None)
+        with st.container(border=True):
+            st.markdown('<span class="nb-lavender-badge">📦 HASIL AKHIR CIPHERTEXT</span>', unsafe_allow_html=True)
+            st.caption(
+                "Format deretan angka dipisahkan spasi (gunakan tombol salin di kanan atas blok kode "
+                "lalu tempel ke halaman **Dekripsi**):"
+            )
+            st.code(formats["space"], language=None)
 
-        with st.expander("Format Ciphertext Alternatif (Koma, Hex, Base64)"):
-            st.markdown("**Dipisahkan Koma:**")
-            st.code(formats["comma"], language=None)
-            st.markdown("**Heksadesimal (per blok):**")
-            st.code(formats["hex"], language=None)
-            st.markdown("**Base64 (dari deretan angka):**")
-            st.code(formats["base64"], language=None)
+            with st.expander("Format Ciphertext Alternatif (Koma, Hex, Base64)"):
+                st.markdown("**Dipisahkan Koma:**")
+                st.code(formats["comma"], language=None)
+                st.markdown("**Heksadesimal (per blok):**")
+                st.code(formats["hex"], language=None)
+                st.markdown("**Base64 (dari deretan angka):**")
+                st.code(formats["base64"], language=None)
 
         st.markdown("#### 🧮 Rincian Konversi ASCII & Perhitungan Enkripsi ($C = M^e \\bmod n$)")
         render_styled_table(details)
