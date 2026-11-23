@@ -1,25 +1,33 @@
 from .rsa_logic import (
     HAS_SYMPY,
+    compute_sha256,
     decrypt_blocks,
+    detect_word_changes,
     encrypt_text,
     format_ciphertext,
     generate_keys,
     is_prime,
     mod_inverse,
     parse_ciphertext,
+    sign_message_sha256,
     suggest_valid_e,
     validate_rsa_parameters,
+    verify_signature_sha256,
 )
 
 __all__ = [
     "HAS_SYMPY",
+    "compute_sha256",
     "decrypt_blocks",
+    "detect_word_changes",
     "encrypt_text",
     "format_ciphertext",
     "generate_keys",
     "is_prime",
     "mod_inverse",
     "parse_ciphertext",
+    "sign_message_sha256",
     "suggest_valid_e",
     "validate_rsa_parameters",
+    "verify_signature_sha256",
 ]

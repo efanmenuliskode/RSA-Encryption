@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import base64
+import difflib
+import hashlib
 import math
 from typing import Any
 
@@ -259,3 +261,196 @@ def decrypt_blocks(
         )
 
     return "".join(decoded_chars), details
+
+
+def compute_sha256(text: str) -> str:
+    """Menghitung digest heksadesimal SHA-256 (64 karakter) dari teks UTF-8."""
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def sign_message_sha256(message: str, d: int, n: int) -> dict[str, Any]:
+    """Menandatangani hash SHA-256 pesan per karakter hex menggunakan Private Key (d, n)."""
+    if not message:
+        raise ValueError("Pesan asli tidak boleh kosong.")
+    if d < 1:
+        raise ValueError("Nilai eksponen privat d harus bilangan bulat ≥ 1.")
+    if n <= 102:
+        raise ValueError(
+            f"Nilai modulus n = {n} terlalu kecil untuk menandatangani karakter hex SHA-256 "
+            "(kode ASCII maksimal 'f' adalah 102). Gunakan modulus n > 102."
+        )
+
+    sha256_hex = compute_sha256(message)
+    signature_blocks: list[int] = []
+    details: list[dict[str, Any]] = []
+
+    for idx, ch in enumerate(sha256_hex, start=1):
+        m = ord(ch)
+        s = pow(m, d, n)
+        signature_blocks.append(s)
+        details.append(
+            {
+                "No": idx,
+                "Karakter Hash": ch,
+                "Kode ASCII (M)": m,
+                "Perhitungan (M^d mod n)": f"{m}^{d} mod {n}",
+                "Blok Signature (S)": s,
+            }
+        )
+
+    return {
+        "message": message,
+        "sha256_hex": sha256_hex,
+        "signature_blocks": signature_blocks,
+        "signature_text": " ".join(str(s) for s in signature_blocks),
+        "details": details,
+    }
+
+
+def verify_signature_sha256(
+    message: str, signature_blocks: list[int], e: int, n: int
+) -> dict[str, Any]:
+    """Memverifikasi Digital Signature RSA terhadap hash SHA-256 dari pesan input."""
+    if not message:
+        raise ValueError("Kata / pesan yang akan diverifikasi tidak boleh kosong.")
+    if not signature_blocks:
+        raise ValueError("Blok Digital Signature tidak boleh kosong.")
+    if e < 2:
+        raise ValueError("Nilai eksponen publik e harus bilangan bulat ≥ 2.")
+    if n < 2:
+        raise ValueError("Nilai modulus n harus bilangan bulat ≥ 2.")
+
+    invalid_blocks = [
+        (idx, s) for idx, s in enumerate(signature_blocks, start=1) if s < 0 or s >= n
+    ]
+    if invalid_blocks:
+        idx, s = invalid_blocks[0]
+        raise ValueError(
+            f"Blok signature ke-{idx} bernilai S = {s}, tidak valid untuk modulus n = {n} "
+            "(setiap blok harus memenuhi 0 ≤ S < n)."
+        )
+
+    actual_hash = compute_sha256(message)
+    recovered_chars: list[str] = []
+    recovered_codes: list[int] = []
+    details: list[dict[str, Any]] = []
+
+    for idx, s in enumerate(signature_blocks, start=1):
+        m = pow(s, e, n)
+        recovered_codes.append(m)
+        rec_char = chr(m) if 32 <= m <= 126 else f"[{m}]"
+        recovered_chars.append(rec_char)
+
+        expected_char = actual_hash[idx - 1] if idx <= len(actual_hash) else "-"
+        is_char_match = (m < 127) and (chr(m) == expected_char)
+        details.append(
+            {
+                "No": idx,
+                "Blok Signature (S)": s,
+                "Perhitungan (S^e mod n)": f"{s}^{e} mod {n}",
+                "Nilai Pulih (M)": m,
+                "Hash Signature": rec_char,
+                "Hash Input User": expected_char,
+                "Status": "Cocok" if is_char_match else "Berbeda",
+            }
+        )
+
+    all_hex_chars = all(
+        code < 127 and chr(code) in "0123456789abcdef" for code in recovered_codes
+    )
+    recovered_hash = (
+        "".join(chr(code) for code in recovered_codes)
+        if all_hex_chars
+        else "".join(recovered_chars)
+    )
+    signature_length_ok = len(signature_blocks) == len(actual_hash)
+    is_valid = signature_length_ok and all_hex_chars and (recovered_hash == actual_hash)
+
+    max_len = max(len(actual_hash), len(recovered_codes))
+    diff_count = 0
+    for idx in range(max_len):
+        act_c = actual_hash[idx] if idx < len(actual_hash) else None
+        rec_c = (
+            chr(recovered_codes[idx])
+            if idx < len(recovered_codes) and recovered_codes[idx] < 127
+            else None
+        )
+        if act_c is None or rec_c is None or act_c != rec_c:
+            diff_count += 1
+
+    diff_percentage = (diff_count / max_len * 100.0) if max_len else 0.0
+
+    return {
+        "is_valid": is_valid,
+        "actual_hash": actual_hash,
+        "recovered_hash": recovered_hash,
+        "all_hex_chars": all_hex_chars,
+        "signature_length_ok": signature_length_ok,
+        "diff_count": diff_count,
+        "max_len": max_len,
+        "diff_percentage": diff_percentage,
+        "details": details,
+    }
+
+
+def detect_word_changes(original_text: str, current_text: str) -> dict[str, Any]:
+    """Membandingkan teks asli dengan teks input user untuk mendeteksi perubahan kata."""
+    orig_words = original_text.split()
+    curr_words = current_text.split()
+    matcher = difflib.SequenceMatcher(None, orig_words, curr_words)
+
+    tokens: list[tuple[str, str]] = []
+    changed_items: list[dict[str, Any]] = []
+    counts = {"unchanged": 0, "replaced": 0, "deleted": 0, "inserted": 0}
+
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        orig_slice = " ".join(orig_words[i1:i2])
+        curr_slice = " ".join(curr_words[j1:j2])
+
+        if tag == "equal":
+            counts["unchanged"] += i2 - i1
+            tokens.append(("equal", curr_slice))
+        elif tag == "replace":
+            counts["replaced"] += max(i2 - i1, j2 - j1)
+            tokens.append(("delete", orig_slice))
+            tokens.append(("insert", curr_slice))
+            changed_items.append(
+                {
+                    "Posisi Kata": f"#{i1 + 1}" if i2 - i1 == 1 else f"#{i1 + 1}–{i2}",
+                    "Jenis Perubahan": "Kata Diubah",
+                    "Kata Asli": orig_slice,
+                    "Kata Input User": curr_slice,
+                }
+            )
+        elif tag == "delete":
+            counts["deleted"] += i2 - i1
+            tokens.append(("delete", orig_slice))
+            changed_items.append(
+                {
+                    "Posisi Kata": f"#{i1 + 1}" if i2 - i1 == 1 else f"#{i1 + 1}–{i2}",
+                    "Jenis Perubahan": "Kata Dihapus",
+                    "Kata Asli": orig_slice,
+                    "Kata Input User": "(dihapus)",
+                }
+            )
+        elif tag == "insert":
+            counts["inserted"] += j2 - j1
+            tokens.append(("insert", curr_slice))
+            changed_items.append(
+                {
+                    "Posisi Kata": f"#{j1 + 1}" if j2 - j1 == 1 else f"#{j1 + 1}–{j2}",
+                    "Jenis Perubahan": "Kata Ditambahkan",
+                    "Kata Asli": "(tidak ada)",
+                    "Kata Input User": curr_slice,
+                }
+            )
+
+    whitespace_only_change = (original_text != current_text) and (not changed_items)
+
+    return {
+        "has_exact_changes": original_text != current_text,
+        "whitespace_only_change": whitespace_only_change,
+        "tokens": tokens,
+        "changed_items": changed_items,
+        "counts": counts,
+    }

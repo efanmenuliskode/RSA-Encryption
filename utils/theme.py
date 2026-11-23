@@ -477,14 +477,16 @@ def apply_modern_blue_theme(dark_mode: bool = False) -> None:
             }}
 
             /* Input teks & angka */
-            .stNumberInput input, .stTextArea textarea {{
+            .stNumberInput input, .stTextArea textarea, .stTextInput input {{
                 background-color: {palette["input_bg"]} !important;
                 border: 2px solid {palette["border"]} !important;
                 border-radius: 0px !important;
                 color: {palette["text_primary"]} !important;
                 font-weight: 600 !important;
             }}
-            .stNumberInput input::placeholder, .stTextArea textarea::placeholder {{
+            .stNumberInput input::placeholder,
+            .stTextArea textarea::placeholder,
+            .stTextInput input::placeholder {{
                 color: {palette["text_muted"]} !important;
                 opacity: 0.85 !important;
             }}
@@ -494,7 +496,7 @@ def apply_modern_blue_theme(dark_mode: bool = False) -> None:
                 border-radius: 0px !important;
                 box-shadow: 3px 3px 0px {palette["shadow_color"]};
             }}
-            .stTextArea > div {{
+            .stTextArea > div, .stTextInput > div > div {{
                 border-radius: 0px !important;
                 box-shadow: 3px 3px 0px {palette["shadow_color"]};
             }}
@@ -531,6 +533,32 @@ def apply_modern_blue_theme(dark_mode: bool = False) -> None:
             .stButton > button[kind="primary"]:active {{
                 transform: translate(2px, 2px);
                 box-shadow: 2px 2px 0px {palette["shadow_color"]} !important;
+            }}
+            .stButton > button[kind="secondary"] {{
+                background: {palette["surface"]} !important;
+                color: {palette["text_primary"]} !important;
+                border: 2px solid {palette["border"]} !important;
+                border-radius: 0px !important;
+                padding: 0.5rem 1.15rem !important;
+                font-family: 'Space Mono', monospace !important;
+                font-size: 0.88rem !important;
+                font-weight: 700 !important;
+                box-shadow: 3px 3px 0px {palette["shadow_color"]} !important;
+                transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+            }}
+            .stButton > button[kind="secondary"] p {{
+                color: {palette["text_primary"]} !important;
+                font-family: 'Space Mono', monospace !important;
+                font-weight: 700 !important;
+            }}
+            .stButton > button[kind="secondary"]:hover {{
+                background: {palette["yellow_card"]} !important;
+                color: {palette["yellow_text"]} !important;
+                transform: translate(-1px, -1px);
+                box-shadow: 4px 4px 0px {palette["shadow_color"]} !important;
+            }}
+            .stButton > button[kind="secondary"]:hover p {{
+                color: {palette["yellow_text"]} !important;
             }}
 
             /* Expander */
@@ -648,6 +676,59 @@ def apply_modern_blue_theme(dark_mode: bool = False) -> None:
             .rsa-table tbody td.num {{
                 font-family: 'Space Mono', monospace;
                 font-weight: 700;
+            }}
+
+            /* Kotak Diff Perubahan Kata & Hash */
+            .nb-diff-box {{
+                background: {palette["code_bg"]};
+                border: 2px solid {palette["border"]};
+                box-shadow: 4px 4px 0px {palette["shadow_color"]};
+                padding: 0.9rem 1rem;
+                line-height: 1.9;
+                font-size: 0.98rem;
+                word-wrap: break-word;
+            }}
+            .nb-diff-eq {{
+                color: {palette["text_primary"]};
+                font-weight: 500;
+            }}
+            .nb-diff-del {{
+                background: {palette["alert_err_bg"]};
+                color: {palette["alert_err_text"]};
+                border: 1.5px solid {palette["border"]};
+                padding: 0.1rem 0.4rem;
+                text-decoration: line-through;
+                font-weight: 700;
+                margin: 0 0.15rem;
+            }}
+            .nb-diff-ins {{
+                background: {palette["yellow_card"]};
+                color: {palette["yellow_text"]};
+                border: 1.5px solid {palette["border"]};
+                padding: 0.1rem 0.4rem;
+                font-weight: 700;
+                margin: 0 0.15rem;
+            }}
+            .nb-hash-diff {{
+                font-family: 'Space Mono', monospace;
+                font-size: 0.88rem;
+                background: {palette["code_bg"]};
+                border: 2px solid {palette["border"]};
+                box-shadow: 3px 3px 0px {palette["shadow_color"]};
+                padding: 0.7rem 0.85rem;
+                word-break: break-all;
+                line-height: 1.75;
+            }}
+            .nb-hex-match {{
+                color: {palette["text_primary"]};
+                opacity: 0.75;
+            }}
+            .nb-hex-mismatch {{
+                background: {palette["alert_err_bg"]};
+                color: {palette["alert_err_text"]};
+                font-weight: 700;
+                padding: 0 1px;
+                border-bottom: 2px solid {palette["border"]};
             }}
         </style>
         """,
