@@ -20,7 +20,7 @@ from utils.theme import (
 )
 
 st.set_page_config(
-    page_title="Dashboard RSA — Enkripsi & Dekripsi",
+    page_title="Dashboard RSA — Enkripsi, Dekripsi & Digital Signature",
     page_icon="🔐",
     layout="wide",
 )
@@ -266,6 +266,11 @@ dekripsi_page = st.Page(
     title="Dekripsi",
     icon="🔓",
 )
+signature_page = st.Page(
+    "pages/3_Verifikasi_Signature.py",
+    title="Verifikasi Signature",
+    icon="✍️",
+)
 
-pg = st.navigation([enkripsi_page, dekripsi_page])
+pg = st.navigation([enkripsi_page, dekripsi_page, signature_page])
 pg.run()
