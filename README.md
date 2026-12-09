@@ -1,5 +1,5 @@
 # RSA-Encryption
-Zefanya Zachary Soelistiono - 5052251032
+Zefanya Zachary Soelistiono - 5052251032, M. Khoiruz Zadit Taqwa - 5052251003, Grandys Aldizar Santoso - 5052251027
 # 🔐 Dashboard Kriptografi RSA (Streamlit)
 
 Aplikasi web interaktif berbasis **Python** dan **Streamlit** untuk mendemonstrasikan algoritma kriptografi asimetris **RSA (Rivest–Shamir–Adleman)** — mulai dari pembangkitan kunci (*Key Generation*), enkripsi per karakter ASCII/Unicode, hingga dekripsi kembali menjadi pesan asli.
